@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f4" />
+    <meta name="description" content="View and explore CSV and TSV files privately in your browser. Your data stays on your device." />
+    <title>Local File Viewer</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+    <main role="main">
+        <section class="workspace" aria-labelledby="page-title">
+            <header class="page-heading">
+                <div>
+                    <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> PRIVATE BY DESIGN</div>
+                    <h1 id="page-title">Your data, <span>at a glance.</span></h1>
+                    <p class="intro">A simple space to explore your files. Everything stays right here in your browser.</p>
+                </div>
+                <div class="privacy-note" aria-label="Your files stay on your device">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.5-2.9 8.3-7 10-4.1-1.7-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                    <span>Files never leave<br />your device</span>
+                </div>
+            </header>
+
+            <section class="upload-card" id="drop-zone" aria-labelledby="upload-title">
+                <input id="file-input" class="visually-hidden" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" />
+                <div class="upload-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+                </div>
+                <h2 id="upload-title">Drop your data file here</h2>
+                <p>or <button class="text-button" id="browse-button" type="button">browse files</button> from your device</p>
+                <div class="file-types"><span>CSV</span><span>TSV</span><span>TXT</span><span>Local only</span></div>
+                <p class="upload-error" id="upload-error" role="alert" hidden></p>
+            </section>
+
+            <section class="data-panel" id="data-panel" aria-labelledby="data-title" hidden>
+                <div class="data-toolbar">
+                    <div class="file-summary">
+                        <div class="file-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg>
+                        </div>
+                        <div class="file-details">
+                            <h2 id="data-title"></h2>
+                            <p id="data-meta"></p>
+                        </div>
+                    </div>
+                    <button type="button" class="change-file-button" id="change-file-button">Choose another file <span aria-hidden="true">↗</span></button>
+                </div>
+
+                <div class="table-controls">
+                    <div class="record-count" id="record-count" aria-live="polite"></div>
+                    <label class="search-box" for="search-input">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg>
+                        <input id="search-input" type="search" placeholder="Search all columns..." autocomplete="off" />
+                        <kbd>⌘ K</kbd>
+                    </label>
+                </div>
+
+                <div class="table-scroll" role="region" aria-label="Uploaded file data" tabindex="0">
+                    <table class="data-table">
+                        <thead id="table-head"></thead>
+                        <tbody id="table-body"></tbody>
+                    </table>
+                    <div class="empty-state" id="empty-state" hidden>No rows match your search. Try another term.</div>
+                </div>
+                <div class="table-footer">
+                    <p id="page-summary"></p>
+                    <nav class="pagination" aria-label="Table pages">
+                        <button type="button" id="previous-page" aria-label="Previous page">← <span>Previous</span></button>
+                        <span id="page-indicator" aria-live="polite"></span>
+                        <button type="button" id="next-page" aria-label="Next page"><span>Next</span> →</button>
+                    </nav>
+                </div>
+            </section>
+
+            <footer class="page-footer">
+                <span><span class="footer-dot" aria-hidden="true"></span> Processed locally in your browser</span>
+                <span>Nothing is uploaded or stored</span>
+            </footer>
+        </section>
+    </main>
+    <script src="/js/site.js" defer></script>
+</body>
+</html>
